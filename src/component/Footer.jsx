@@ -100,8 +100,10 @@ const Footer = () => {
           </div>
           <div className="">
             <h3 className="text-white font-semibold mb-6 text-lg">Social Links</h3>
-            <div>
-                
+            <div className="space-x-5">
+                <i class="fa-brands fa-instagram bg-white text-2xl p-2 rounded-full"></i>
+                <i class="fa-brands fa-facebook bg-white text-2xl p-2 rounded-full"></i>
+                <i class="fa-brands fa-x-twitter bg-white text-2xl p-2 rounded-full"></i>
             </div>
           </div>
         </div>
