@@ -14,21 +14,23 @@ const AllCarts = ({carts,setcarts}) => {
           designed <br /> to boost your productivity and creativity.
         </p>
         {/* name of each tab group should be unique */}
-        <div className="tabs tabs-box bg-none my-10">
+        <div className="tabs tabs-box justify-center my-10 bg-transparent">
           <input
             type="radio"
             name="my_tabs_1"
-            className="tab rounded-full"
+            className="tab rounded-full w-40 text-black  font-bold"
             aria-label="Products"
             onClick={()=> setactivetab('tools')}
+            style={activetab === 'tools' ? {background: "linear-gradient(to right, #4F39F6, #9514FA)", color: "white"} : {}}
             defaultChecked
           />
           <input
             type="radio"
             name="my_tabs_1"
-            className="tab rounded-full"
-            aria-label={`cart ${(carts.length)}`}
+            className="tab rounded-full w-40 text-black font-bold"
+            aria-label={`Cart (${carts.length})`}
             onClick={()=> setactivetab('carts')}
+            style={activetab === 'carts' ? {background: "linear-gradient(to right, #4F39F6, #9514FA)", color: "white"} : {}}
              
           />
           
