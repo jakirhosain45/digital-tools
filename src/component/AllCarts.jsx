@@ -38,7 +38,7 @@ const AllCarts = ({carts,setcarts}) => {
       
       
       {
-        activetab ==='tools'?(<ToolsCart carts={carts} setcarts={setcarts}/>) :(<Carts carts={carts}/>)
+        activetab ==='tools'?(<ToolsCart carts={carts} setcarts={setcarts}/>) :(<Carts carts={carts} setcarts={setcarts}/>)
       }
       <div></div>
     </div>

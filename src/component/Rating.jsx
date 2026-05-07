@@ -11,13 +11,13 @@ const Rating = () => {
                 </div>
                 <div className="space-y-3">
                     <h1 className="text-5xl text-gray-200 font-bold
-                    ">50K+</h1>
-                    <p className="text-gray-200">Active Users</p>
+                    ">200+</h1>
+                    <p className="text-gray-200">Premium Tools</p>
                 </div>
                 <div className="space-y-3">
                     <h1 className="text-5xl text-white font-bold
-                    ">50K+</h1>
-                    <p className="text-gray-200">Active Users</p>
+                    ">4.9</h1>
+                    <p className="text-gray-200">Rating</p>
                 </div>
             </div>
             

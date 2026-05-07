@@ -6,6 +6,7 @@ import Rating from './component/Rating'
 import AllCarts from './component/AllCarts'
 import { useState } from 'react'
 import { Toaster } from 'react-hot-toast'
+import Getsteps from './component/Getsteps'
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <Banner/>
       <Rating/>
       <AllCarts carts={carts} setcarts={setcarts}/>
+      <Getsteps/>
       <Toaster></Toaster>
     </>
   )

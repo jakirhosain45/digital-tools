@@ -1,139 +1,56 @@
 import { use } from "react";
+import toast from "react-hot-toast";
 const toolpromise = fetch("./carts.json").then((res) => res.json());
 
-const ToolsCart = ({carts,setcarts}) => {
+const ToolsCart = ({ carts, setcarts }) => {
   const tools = use(toolpromise);
-  
 
-  const addcarts =(tool)=>{
-    const macthing =carts.find(c=> c.id === tool.id)
-    if(macthing){
-        alert('alredy add')
-        return
+  const addcarts = (tool) => {
+    const macthing = carts.find((c) => c.id === tool.id);
+    if (macthing) {
+      toast.error("Item alredy add");
+      return;
     }
-      setcarts([...carts,tool])
-      
-  }
+    setcarts([...carts, tool]);
+    toast.success("Item added to cart");
+  };
+  const isIncart = (id) => carts.find((cart) => cart.id == id);
+  const tagColor = (tagtype) => {
+  if (tagtype === "popular") return "badge-warning";
+  if (tagtype === "bestseller") return "badge-success";
+  if (tagtype === "newfeature") return "badge-info";
+  return "badge-neutral";
+};
   return (
-    <div className="container mx-auto grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+    <div className="container mx-auto grid lg:grid-cols-3 md:grid-cols-2 gap-8 px-2">
       {tools.map((tool) => (
-        <div 
-        key={tool.id}
-        className="card  bg-base-100 shadow-sm">
+        <div key={tool.id} className="card  bg-base-100 shadow-sm hover:cursor-pointer hover-3d hover:bg-purple-50">
           <div className="card-body">
-            <span className="badge badge-xs badge-warning">Most Popular</span>
-            <div className="flex justify-between">
-              <h2 className="text-3xl font-bold">Premium</h2>
-              <span className="text-xl">$29/mo</span>
+            <div className="flex justify-end">
+                <span className={`badge badge-xs ${tagColor(tool.tagtype)}`}>{tool.tag}</span>
             </div>
-            <ul className="mt-6 flex flex-col gap-2 text-xs">
-              <li>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-success"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span>High-resolution image generation</span>
-              </li>
-              <li>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-success"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span>Customizable style templates</span>
-              </li>
-              <li>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-success"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span>Batch processing capabilities</span>
-              </li>
-              <li>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-success"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span>AI-driven image enhancements</span>
-              </li>
-              <li className="opacity-50">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-base-content/50"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className="line-through">Seamless cloud integration</span>
-              </li>
-              <li className="opacity-50">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="size-4 me-2 inline-block text-base-content/50"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className="line-through">
-                  Real-time collaboration tools
-                </span>
-              </li>
+            <img className="w-10 h-10" src={tool.icon} alt="" />
+            <div className="">
+              <h2 className="text-3xl font-bold">{tool.name}</h2>
+              <p className="text-gray-400">{tool.description}</p>
+            </div>
+            <ul className="mt-4 space-y-2 text-gray-400">
+              {tool.features.map((feature, index) => (
+                <li key={index} className="flex items-center gap-2">
+                  <span className="text-green-500">✅</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
             </ul>
+            <span className="text-xl">${tool.price}/mo</span>
             <div className="mt-6">
-              <button onClick={()=> addcarts(tool)} className="btn btn-primary btn-block">Subscribe</button>
+              <button
+                disabled={isIncart(tool.id)}
+                onClick={() => addcarts(tool)}
+                className="btn rounded-full btn-primary btn-block bg-[linear-gradient(to_right,#4F39F6,#9514FA)]"
+              >
+                Buy Now
+              </button>
             </div>
           </div>
         </div>
