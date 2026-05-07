@@ -7,20 +7,28 @@ import AllCarts from './component/AllCarts'
 import { useState } from 'react'
 import { Toaster } from 'react-hot-toast'
 import Getsteps from './component/Getsteps'
+import Transparent from './component/Transparent'
+import Transform from './component/Transform'
+import Footer from './component/Footer'
 
 
 function App() {
   const [carts, setcarts] = useState([])
 
   return (
-    <>
-      <Navber carts={carts}/>
+    
+      <div className='overflow-x-hidden'>
+        <Navber carts={carts}/>
       <Banner/>
       <Rating/>
       <AllCarts carts={carts} setcarts={setcarts}/>
       <Getsteps/>
+      <Transparent/>
+      <Transform/>
+      <Footer/>
       <Toaster></Toaster>
-    </>
+      </div>
+    
   )
 }
 
